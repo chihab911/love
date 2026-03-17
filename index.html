@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سجود 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:Tahoma;
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+color:white;
+overflow:hidden;
+text-align:center;
+}
+
+/* المشاهد */
+.scene{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+transition:1s;
+}
+
+.active{opacity:1}
+
+/* نص */
+p{
+max-width:80%;
+line-height:1.8;
+font-size:18px;
+}
+
+/* زر */
+.btn{
+margin-top:30px;
+padding:12px 25px;
+border-radius:30px;
+border:none;
+background:#ff4b7d;
+color:white;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+}
+.btn:hover{transform:scale(1.1)}
+
+/* قلوب */
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s linear;
+}
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- مشاهد -->
+<div class="scene active" id="s1">
+<h1>سجود 💖</h1>
+<p id="t1"></p>
+<button class="btn" onclick="next()">كمّل</button>
+</div>
+
+<div class="scene" id="s2">
+<p id="t2"></p>
+<button class="btn" onclick="next()">كمّل</button>
+</div>
+
+<div class="scene" id="s3">
+<p id="t3"></p>
+<button class="btn" onclick="next()">كمّل</button>
+</div>
+
+<div class="scene" id="s4">
+<p id="t4"></p>
+<button class="btn" onclick="showGift()">افتح هديتك 🎁</button>
+</div>
+
+<div class="scene" id="s5">
+<h2>🎁</h2>
+<p>أجمل هدية؟ هي انتي 💖<br>وكل عام وانتي قلبي 👑</p>
+<button class="btn" onclick="next()">النهاية</button>
+</div>
+
+<div class="scene" id="s6">
+<h1>🎉 عيد ميلاد سعيد 🎉</h1>
+<p>نحبك بزاف يا سجود 💖</p>
+</div>
+
+<audio id="music">
+<source src="https://cdn.pixabay.com/audio/2023/03/27/audio_5f9a0b0f2d.mp3">
+</audio>
+
+<script>
+
+let i=1;
+
+// الانتقال
+function next(){
+document.getElementById("s"+i).classList.remove("active");
+i++;
+document.getElementById("s"+i).classList.add("active");
+}
+
+// هدية
+function showGift(){
+next();
+}
+
+// Typewriter
+function type(el,text){
+let j=0;
+let int=setInterval(()=>{
+el.innerHTML+=text[j];
+j++;
+if(j>=text.length) clearInterval(int);
+},40);
+}
+
+// النصوص
+type(t1,"اليوم مش يوم عادي...");
+setTimeout(()=>type(t2,"اليوم هو اليوم اللي جا فيه أجمل شيء في حياتي..."),1500);
+setTimeout(()=>type(t3,"من نهار عرفتك، كل حاجة ولات عندها معنى..."),3000);
+setTimeout(()=>type(t4,"أنا ما نطلب حتى حاجة من الدنيا... غير تبقي معايا ديما 💖"),4500);
+
+// موسيقى (تشتغل مع أول ضغط)
+document.body.addEventListener("click",()=>{
+music.play();
+},{once:true});
+
+// قلوب
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+
+</script>
+
+</body>
+</html>
